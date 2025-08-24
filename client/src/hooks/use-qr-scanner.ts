@@ -29,17 +29,24 @@ export function useQRScanner({ videoElement, onResult, onError }: QRScannerOptio
       videoElement.srcObject = stream;
       setIsScanning(true);
 
+      // For demo purposes, we'll simulate QR code detection immediately
       // In a real implementation, you would use a QR code scanning library here
       // such as ZXing-js, qr-scanner, or jsQR
-      // For demo purposes, we'll simulate QR code detection
       setTimeout(() => {
-        // Simulate scanning a QR code after 3 seconds
+        // Simulate scanning a QR code after 2 seconds
         onResult("ELEC_LAB_001");
-      }, 3000);
+      }, 2000);
 
     } catch (error) {
       console.error("Error accessing camera:", error);
-      onError("Unable to access camera. Please check permissions.");
+      const errorMessage = error instanceof Error ? error.message : "Unknown error";
+      if (errorMessage.includes("Permission denied")) {
+        onError("Camera permission denied. Please enable camera access in your browser settings.");
+      } else if (errorMessage.includes("NotFoundError") || errorMessage.includes("DevicesNotFoundError")) {
+        onError("No camera found. Please connect a camera and try again.");
+      } else {
+        onError(`Camera error: ${errorMessage}. Please check your camera and try again.`);
+      }
     }
   }, [videoElement, onResult, onError]);
 

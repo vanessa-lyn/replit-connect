@@ -89,10 +89,13 @@ export default function QRScannerModal({ isOpen, onClose }: QRScannerModalProps)
         {/* Fallback for when camera is not available */}
         {!isScanning && (
           <div className="absolute inset-0 bg-gray-900 flex items-center justify-center">
-            <div className="text-white text-center">
+            <div className="text-white text-center p-6">
               <span className="material-icons text-6xl mb-4">qr_code_scanner</span>
-              <p className="text-lg">Initializing camera...</p>
-              <p className="text-sm opacity-75 mt-2">Position QR code within the frame</p>
+              <p className="text-lg mb-2">Starting camera...</p>
+              <p className="text-sm opacity-75">QR code will be detected automatically</p>
+              <div className="mt-4">
+                <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
+              </div>
             </div>
           </div>
         )}

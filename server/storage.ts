@@ -81,9 +81,9 @@ export class MemStorage implements IStorage {
         location: "Building A, Room 101",
         icon: "memory",
         qrCode: "ELEC_LAB_001",
-        latitude: "35.6762", // Santa Fe, NM coordinates (example)
-        longitude: "-105.9648",
-        geofenceRadius: 50,
+        latitude: "35.642178", // MakeSantaFe - 2879 All Trades Rd, Santa Fe, NM 87507
+        longitude: "-105.973147",
+        geofenceRadius: 75,
         isActive: true,
       },
       {
@@ -93,9 +93,9 @@ export class MemStorage implements IStorage {
         location: "Building A, Room 102",
         icon: "handyman",
         qrCode: "WORKSHOP_001",
-        latitude: "35.6763",
-        longitude: "-105.9649",
-        geofenceRadius: 50,
+        latitude: "35.642200",
+        longitude: "-105.973200",
+        geofenceRadius: 75,
         isActive: true,
       },
       {
@@ -105,9 +105,9 @@ export class MemStorage implements IStorage {
         location: "Building B, Room 201",
         icon: "print",
         qrCode: "3D_LAB_001",
-        latitude: "35.6764",
-        longitude: "-105.9650",
-        geofenceRadius: 50,
+        latitude: "35.642250",
+        longitude: "-105.973250",
+        geofenceRadius: 75,
         isActive: true,
       },
       {
@@ -117,9 +117,9 @@ export class MemStorage implements IStorage {
         location: "Building B, Room 202",
         icon: "cut",
         qrCode: "LASER_LAB_001",
-        latitude: "35.6765",
-        longitude: "-105.9651",
-        geofenceRadius: 50,
+        latitude: "35.642300",
+        longitude: "-105.973300",
+        geofenceRadius: 75,
         isActive: true,
       },
     ];

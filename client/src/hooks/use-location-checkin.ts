@@ -54,10 +54,6 @@ export function useLocationCheckIn() {
       toast({
         title: `Welcome to ${area.name}!`,
         description: "Tap to check in automatically",
-        action: React.createElement("button", {
-          onClick: () => checkInMutation.mutate(area.id),
-          className: "bg-primary text-white px-3 py-1 rounded text-sm hover:bg-primary-dark"
-        }, "Check In"),
         duration: 10000,
       });
     }
@@ -69,10 +65,6 @@ export function useLocationCheckIn() {
       toast({
         title: `You've left ${area.name}`,
         description: "Don't forget to check out!",
-        action: React.createElement("button", {
-          onClick: () => checkOutMutation.mutate(),
-          className: "bg-secondary text-white px-3 py-1 rounded text-sm hover:bg-green-700"
-        }, "Check Out"),
         duration: 10000,
       });
     }
