@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useLocationCheckIn } from "@/hooks/use-location-checkin";
 import AppHeader from "@/components/app-header";
 import BottomNavigation from "@/components/bottom-navigation";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,8 @@ export default function Profile() {
     queryKey: ["/api/checkin/history"],
     enabled: !!user,
   });
+
+  const locationCheckIn = useLocationCheckIn();
 
   if (!user) {
     return (
@@ -88,6 +91,28 @@ export default function Profile() {
             
             <div className="border-t border-gray-100"></div>
             
+            <button 
+              className="w-full p-4 flex items-center justify-between hover:bg-gray-50 transition-colors" 
+              onClick={() => locationCheckIn.isTracking ? locationCheckIn.stopTracking() : locationCheckIn.startTracking()}
+              data-testid="button-location-tracking"
+            >
+              <div className="flex items-center space-x-3">
+                <span className="material-icons text-text-secondary">location_on</span>
+                <div className="text-left">
+                  <div className="text-text-primary">Location Services</div>
+                  <div className="text-xs text-text-secondary">
+                    {locationCheckIn.isTracking ? "Enabled - Auto check-in/out" : "Disabled"}
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center space-x-2">
+                <span className={`w-2 h-2 rounded-full ${locationCheckIn.isTracking ? 'bg-secondary' : 'bg-gray-300'}`}></span>
+                <span className="material-icons text-text-secondary">chevron_right</span>
+              </div>
+            </button>
+            
+            <div className="border-t border-gray-100"></div>
+            
             <button className="w-full p-4 flex items-center justify-between hover:bg-gray-50 transition-colors" data-testid="button-privacy">
               <div className="flex items-center space-x-3">
                 <span className="material-icons text-text-secondary">security</span>
@@ -130,7 +155,7 @@ export default function Profile() {
                         {checkIn.space.name}
                       </p>
                       <p className="text-sm text-text-secondary" data-testid={`text-checkin-date-${checkIn.id}`}>
-                        {format(new Date(checkIn.checkInTime), "MMM d, h:mm a")}
+                        {format(new Date(checkIn.checkInTime!), "MMM d, h:mm a")}
                         {checkIn.checkOutTime && (
                           <span> - {format(new Date(checkIn.checkOutTime), "h:mm a")}</span>
                         )}

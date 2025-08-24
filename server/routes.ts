@@ -172,6 +172,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get user check-in history
+  app.get("/api/checkin/history", async (req, res) => {
+    try {
+      const user = await storage.getUserByUsername("john.doe");
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      const history = await storage.getUserCheckInHistory(user.id);
+      res.json(history);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to get check-in history" });
+    }
+  });
+
   // Update reservation status
   app.patch("/api/reservations/:id", async (req, res) => {
     try {

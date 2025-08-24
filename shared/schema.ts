@@ -21,6 +21,9 @@ export const spaces = pgTable("spaces", {
   location: text("location").notNull(),
   icon: text("icon").notNull(),
   qrCode: text("qr_code").unique(),
+  latitude: text("latitude"),
+  longitude: text("longitude"),
+  geofenceRadius: integer("geofence_radius").default(50), // meters
   isActive: boolean("is_active").default(true),
 });
 

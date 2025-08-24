@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import AppHeader from "@/components/app-header";
 import BottomNavigation from "@/components/bottom-navigation";
 import FloatingActionButton from "@/components/floating-action-button";
@@ -9,11 +9,19 @@ import ToolReservationModal from "@/components/tool-reservation-modal";
 import { Button } from "@/components/ui/button";
 import { CheckInWithSpace, ReservationWithTool, User } from "@shared/schema";
 import { format } from "date-fns";
+import { useLocationCheckIn } from "@/hooks/use-location-checkin";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import LocationStatusIndicator from "@/components/location-status-indicator";
 
 export default function Home() {
   const [showCheckInModal, setShowCheckInModal] = useState(false);
   const [showQRScanner, setShowQRScanner] = useState(false);
   const [showReservationModal, setShowReservationModal] = useState(false);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
+  const locationCheckIn = useLocationCheckIn();
 
   const { data: user } = useQuery<User>({
     queryKey: ["/api/user"],
@@ -37,6 +45,44 @@ export default function Home() {
 
   const handleQuickCheckIn = () => {
     setShowQRScanner(true);
+  };
+
+  const checkOutMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiRequest("POST", "/api/checkout");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/checkin/current"] });
+      toast({
+        title: "Checked out successfully",
+        description: "You've been checked out of the space",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Checkout failed",
+        description: "Please try again",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Auto-start location tracking when component mounts
+  useEffect(() => {
+    if (!locationCheckIn.isTracking && locationCheckIn.permissionStatus === 'unknown') {
+      // Ask user if they want to enable location-based features
+      const enableLocation = window.confirm(
+        "Enable location-based features? This will automatically remind you to check in when you arrive and check out when you leave."
+      );
+      if (enableLocation) {
+        locationCheckIn.startTracking();
+      }
+    }
+  }, []);
+
+  const handleManualCheckOut = () => {
+    checkOutMutation.mutate();
   };
 
   if (!user) {
@@ -117,7 +163,7 @@ export default function Home() {
                         Checked into {currentCheckIn.space.name}
                       </p>
                       <p className="text-sm text-text-secondary" data-testid="text-checkin-time">
-                        Since {format(new Date(currentCheckIn.checkInTime), "h:mm a")}
+                        Since {format(new Date(currentCheckIn.checkInTime!), "h:mm a")}
                       </p>
                     </div>
                   </div>
@@ -125,9 +171,11 @@ export default function Home() {
                     variant="outline"
                     size="sm"
                     className="border-secondary text-secondary hover:bg-secondary hover:text-white"
+                    onClick={handleManualCheckOut}
+                    disabled={checkOutMutation.isPending}
                     data-testid="button-checkout"
                   >
-                    Check Out
+                    {checkOutMutation.isPending ? "Checking out..." : "Check Out"}
                   </Button>
                 </div>
               </div>
@@ -205,6 +253,7 @@ export default function Home() {
 
       <BottomNavigation currentPath="/" />
       <FloatingActionButton onClick={handleQuickCheckIn} />
+      <LocationStatusIndicator />
       
       {/* Modals */}
       <CheckInModal 

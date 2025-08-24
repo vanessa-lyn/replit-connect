@@ -81,6 +81,9 @@ export class MemStorage implements IStorage {
         location: "Building A, Room 101",
         icon: "memory",
         qrCode: "ELEC_LAB_001",
+        latitude: "35.6762", // Santa Fe, NM coordinates (example)
+        longitude: "-105.9648",
+        geofenceRadius: 50,
         isActive: true,
       },
       {
@@ -90,6 +93,9 @@ export class MemStorage implements IStorage {
         location: "Building A, Room 102",
         icon: "handyman",
         qrCode: "WORKSHOP_001",
+        latitude: "35.6763",
+        longitude: "-105.9649",
+        geofenceRadius: 50,
         isActive: true,
       },
       {
@@ -99,6 +105,9 @@ export class MemStorage implements IStorage {
         location: "Building B, Room 201",
         icon: "print",
         qrCode: "3D_LAB_001",
+        latitude: "35.6764",
+        longitude: "-105.9650",
+        geofenceRadius: 50,
         isActive: true,
       },
       {
@@ -108,6 +117,9 @@ export class MemStorage implements IStorage {
         location: "Building B, Room 202",
         icon: "cut",
         qrCode: "LASER_LAB_001",
+        latitude: "35.6765",
+        longitude: "-105.9651",
+        geofenceRadius: 50,
         isActive: true,
       },
     ];
@@ -192,6 +204,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      isActive: insertUser.isActive ?? true,
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -212,7 +225,16 @@ export class MemStorage implements IStorage {
 
   async createSpace(insertSpace: InsertSpace): Promise<Space> {
     const id = randomUUID();
-    const space: Space = { ...insertSpace, id };
+    const space: Space = { 
+      ...insertSpace, 
+      id,
+      description: insertSpace.description ?? null,
+      qrCode: insertSpace.qrCode ?? null,
+      latitude: insertSpace.latitude ?? null,
+      longitude: insertSpace.longitude ?? null,
+      geofenceRadius: insertSpace.geofenceRadius ?? 50,
+      isActive: insertSpace.isActive ?? true,
+    };
     this.spaces.set(id, space);
     return space;
   }
@@ -244,7 +266,13 @@ export class MemStorage implements IStorage {
 
   async createTool(insertTool: InsertTool): Promise<Tool> {
     const id = randomUUID();
-    const tool: Tool = { ...insertTool, id };
+    const tool: Tool = { 
+      ...insertTool, 
+      id,
+      description: insertTool.description ?? null,
+      isAvailable: insertTool.isAvailable ?? true,
+      requiresReservation: insertTool.requiresReservation ?? true,
+    };
     this.tools.set(id, tool);
     return tool;
   }
@@ -271,13 +299,15 @@ export class MemStorage implements IStorage {
       ...insertCheckIn,
       id,
       checkInTime: new Date(),
+      isActive: insertCheckIn.isActive ?? true,
+      checkOutTime: insertCheckIn.checkOutTime ?? null,
     };
     this.checkIns.set(id, checkIn);
     return checkIn;
   }
 
   async checkOut(userId: string): Promise<void> {
-    for (const [id, checkIn] of this.checkIns.entries()) {
+    for (const [id, checkIn] of Array.from(this.checkIns.entries())) {
       if (checkIn.userId === userId && checkIn.isActive && !checkIn.checkOutTime) {
         this.checkIns.set(id, {
           ...checkIn,
@@ -295,7 +325,7 @@ export class MemStorage implements IStorage {
         ...checkIn,
         space: this.spaces.get(checkIn.spaceId)!,
       }))
-      .sort((a, b) => b.checkInTime.getTime() - a.checkInTime.getTime());
+      .sort((a, b) => (b.checkInTime?.getTime() ?? 0) - (a.checkInTime?.getTime() ?? 0));
   }
 
   async getUserReservations(userId: string): Promise<ReservationWithTool[]> {
@@ -330,6 +360,8 @@ export class MemStorage implements IStorage {
     const reservation: Reservation = {
       ...insertReservation,
       id,
+      status: insertReservation.status || "active",
+      notes: insertReservation.notes ?? null,
       createdAt: new Date(),
     };
     this.reservations.set(id, reservation);
