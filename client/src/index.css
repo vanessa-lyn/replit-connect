@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 98%);
+  --foreground: hsl(0 0% 13.1%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 13.1%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 13.1%);
+  --primary: hsl(207 80% 42%);
+  --primary-dark: hsl(210 80% 40%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(130 52% 39%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --accent: hsl(33 100% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  --surface: hsl(0 0% 100%);
+  --text-primary: hsl(0 0% 13.1%);
+  --text-secondary: hsl(0 0% 46%);
+  --muted: hsl(240 1.9608% 90%);
+  --muted-foreground: hsl(0 0% 46%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(0 0% 90%);
+  --input: hsl(0 0% 95%);
+  --ring: hsl(207 80% 42%);
+  --font-roboto: 'Roboto', sans-serif;
+  --radius: 1.3rem;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(0 0% 87%);
+  --card: hsl(0 0% 6%);
+  --card-foreground: hsl(0 0% 87%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(0 0% 87%);
+  --primary: hsl(207 80% 52%);
+  --primary-dark: hsl(210 80% 48%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(130 52% 45%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --accent: hsl(33 100% 55%);
+  --accent-foreground: hsl(0 0% 100%);
+  --surface: hsl(0 0% 6%);
+  --text-primary: hsl(0 0% 87%);
+  --text-secondary: hsl(0 0% 60%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(0 0% 60%);
+  --border: hsl(0 0% 15%);
+  --input: hsl(0 0% 12%);
+  --ring: hsl(207 80% 52%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-roboto antialiased bg-background text-foreground overflow-x-hidden;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .pt-safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .pb-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .mb-safe-bottom {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+
+  .material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'liga';
+  }
+
+  .text-xs { font-size: 0.75rem; line-height: 1rem; }
+  .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .text-base { font-size: 1rem; line-height: 1.5rem; }
+  .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+}
+
+/* PWA specific styles */
+@media (display-mode: standalone) {
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Custom scrollbar for mobile */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* Focus styles for better accessibility */
+button:focus-visible, 
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
